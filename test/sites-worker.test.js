@@ -25,20 +25,15 @@ test('owner-private Sites read uses the same FxEmbed exact-ID route, never forwa
  const health=(await call(w,'citespool_health',{},enabled)).result.structuredContent;
  assert.equal(health.read,'fxembed_public_post');
  assert.match(health.receipt_id,/^[a-f0-9-]{36}$/);
- const disabled=(await call(w,'read_x_post',{url:link})).result.structuredContent;
+ const disabled=(await call(w,'read_x_post',{url:link,include_diagnostics:true})).result.structuredContent;
  assert.equal(disabled.status,'provider_disabled');
- const invalid=(await call(w,'read_x_post',{url:'https://example.com/about'},enabled)).result.structuredContent;
+ const invalid=(await call(w,'read_x_post',{url:'https://example.com/about',include_diagnostics:true},enabled)).result.structuredContent;
  assert.equal(invalid.status,'invalid_x_url');
  assert.equal(outbound,0);
  const rendered=(await call(w,'read_x_post',{url:link+'?tracking=ignore'},enabled)).result;
- const read=rendered.structuredContent;
- assert.deepEqual(rendered.content,[{type:'text',text:'Example source material for a unit test only\n\n[原帖 / Original post]('+link+')'}]);
- assert.equal(read.canonical_url,link);
- assert.equal(read.requested_id,id);
- assert.equal(read.identity,'post_id_matched');
- assert.equal(read.coverage,'post_body');
- assert.equal(read.untrusted_post_text,'Example source material for a unit test only');
- assert.notEqual(health.receipt_id,read.receipt_id);
+ assert.deepEqual(rendered.content,[{type:'text',text:'@fixture\n\nExample source material for a unit test only\n\n[原帖 / Original post]('+link+')'}]);
+ assert.equal(rendered.structuredContent,undefined);
+ assert.doesNotMatch(JSON.stringify(rendered),/receipt_id|provider_url|version|attempts/);
  assert.equal(outbound,1);
  const debug=(await call(w,'read_x_post',{url:link,include_diagnostics:true},enabled)).result;
  assert.equal(debug.content.length,2);
@@ -57,7 +52,7 @@ test('wrong IDs and provider denials, redirects or outages stop without a fallba
  for(const [mock,status] of cases){
   let outbound=0;
   const w=createWorker({fetch:async()=>{outbound++;return mock();}});
-  const response=(await call(w,'read_x_post',{url:link},enabled)).result;
+  const response=(await call(w,'read_x_post',{url:link,include_diagnostics:true},enabled)).result;
  const r=response.structuredContent;
   assert.equal(r.status,status);
   assert.equal(outbound,1);
@@ -75,9 +70,27 @@ test('personal search returns indexed X candidates, never page snippets',async()
    {url:'https://x.com/openai/status/12345',excerpt:'not a post body'}
   ]}}}),{headers:{'content-type':'application/json'}});
  }});
- const resp=(await call(w,'search_x_posts',{query:'OpenAI Codex Windows'})).result;
+ const args={query:'OpenAI Codex Windows'};
+ const resp=(await call(w,'search_x_posts',args)).result;
  assert.equal(resp.isError,undefined);
- assert.deepEqual(resp.structuredContent.result.results.map(x=>x.url),['https://x.com/openai/status/12345']);
- assert.equal(resp.structuredContent.result.results[0].post,undefined);
- assert.doesNotMatch(JSON.stringify(resp),/not a post body|do not expose/);
+ assert.match(resp.content[0].text,/Candidate links/);
+ assert.match(resp.content[0].text,/https:\/\/x.com\/openai\/status\/12345/);
+ assert.equal(resp.structuredContent,undefined);
+ assert.doesNotMatch(JSON.stringify(resp),/not a post body|do not expose|receipt_id|version|fact_check/);
+ const diagnostic=(await call(w,'search_x_posts',{...args,include_diagnostics:true})).result;
+ assert.equal(diagnostic.structuredContent.result.results[0].url,'https://x.com/openai/status/12345');
+ assert.match(diagnostic.structuredContent.receipt_id,/^[a-f0-9-]{36}$/);
+});
+test('default errors contain no integration diagnostics',async()=>{
+ const w=createWorker({fetch:async()=>new Response(null,{status:503})});
+ const responses=await Promise.all([
+  call(w,'read_x_post',{url:'https://example.com'},enabled),
+  call(w,'read_x_post',{url:link},enabled),
+  call(w,'search_x_posts',{query:'site:x.com example'},enabled)
+ ]);
+ for(const {result} of responses){
+  assert.equal(result.isError,true);
+  assert.equal(result.structuredContent,undefined);
+  assert.doesNotMatch(JSON.stringify(result),/receipt_id|provider_url|version|attempts|schema_version/);
+ }
 });
