@@ -4,13 +4,29 @@
 
 Paste an X link or ask what people are saying about a topic. Get the original links and see what ChatGPT actually found: the post body, only a preview, or just an indexed link.
 
-## Set up once in the chat you use
+## Once a public listing is available
 
-Copy this message into ChatGPT:
+**Not available to install today.** This GitHub repository is private, and CiteSpool has no public listing in the ChatGPT Plugins Directory. Even a public GitHub link would share the project, not add the plugin to your account.
+
+When an official CiteSpool listing is linked here, copy this into ChatGPT and replace the bracketed text:
+
+> Help me add the official CiteSpool plugin from this GitHub README: [paste the public README URL]. Show me its verified ChatGPT install card or directory link if my account can use it. If I need to tap Install or Connect, show me that step and wait. If the listing or access is missing, stop and tell me. Don’t download or run code, deploy anything, or create a different plugin. Tell me it’s installed only when ChatGPT confirms it.
+
+ChatGPT may suggest the official plugin in the conversation. [Install or connect in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) only when the respective button appears. This is setup help, not automatic installation from GitHub.
+
+## Use the web-first prompt now, with or without the plugin
+
+Copy this into the conversation you want to reuse:
 
 > In this chat, when I paste a public X link or say “Search X,” try the original post and public web search first. If you still can’t read the post or find relevant originals, use CiteSpool only if it’s available here and supports live X. Give me the original links and label each one: post body, preview, link only, or unavailable. Don’t turn a search snippet into a quote. If I ask whether a claim is true, check it separately against a primary source and link it. Say what you couldn’t confirm. 
 
-Then, in the same chat, just **paste the link** or type **`Search X: local model releases`**. If CiteSpool is already available and you want to ask for it by name, try **`CiteSpool: [link or topic]`**.
+Then, in the same chat, send just one line:
+
+- **Read:** paste the X link.
+- **Search:** `Search X: local model releases`.
+- **Compare:** `Compare these two posts: [link 1] [link 2]`.
+
+With CiteSpool already available, `CiteSpool: [link or topic]` also makes your request explicit.
 
 For new chats, optionally add the preference to [Custom Instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), or ask ChatGPT to remember it if [Memory](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) is available and on. You can always paste it again. A saved preference doesn’t install a plugin, guarantee it will run, or make a private post public.
 
@@ -37,6 +53,11 @@ In a ChatGPT conversation where your private preview is available, send:
 
 > Use CiteSpool to read this demo post: https://x.com/fixture/status/2130000000000000002. Then search for synthetic, up to two matches. Don’t search the web. Tell me what CiteSpool returned, or say if you couldn’t use it.
 
-We verified these two hosted calls inside the owner’s Ping chat: **one short preview**, then **two indexed entries without post text**. Both use fictional data. Ordinary Chat in a new conversation, automatic use across chats, other accounts, and live X retrieval with this preview are not verified.
+**What came back in the owner’s Ping chat** (text recap of real tool calls using fictional data, not a screenshot or live X result):
+
+> Read `…0002`: **preview only**.  
+> Search `synthetic`: **2 indexed candidates**, no post text.
+
+A fresh ordinary Chat, automatic use across chats, other accounts, and real X retrieval through this preview are not verified.
 
 [Product direction](docs/product-direction.md) · [Project notes](docs/maintainer-preview.md)
