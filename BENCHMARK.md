@@ -1,0 +1,2 @@
+# Benchmark
+No production benchmark or competitor speed claim. Future paired low-volume samples will record eligible full and partial results, successful/failed/skipped states, false ID acceptance, relevance@k, costs and latency with explicit denominator/sample sizes. Use no real fixtures in the repository. Respect source terms and rate limits. The existing X Reader's 37 tests and this project's deterministic checks are not measures of provider uptime.
