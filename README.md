@@ -1,23 +1,13 @@
 # CiteSpool
 
-Ask about a public X post in a regular ChatGPT conversation and see what the answer is based on.
+## Try the private demo
 
-## One message to copy
+If this is your private CiteSpool preview, copy this one message into a ChatGPT conversation with access to it:
 
-Open a new ChatGPT conversation. Copy one of the messages below and replace the text in brackets.
+> Use CiteSpool to read this demo post: https://x.com/fixture/status/2130000000000000002. Then search for synthetic, up to two matches. Don't search the web. Tell me what CiteSpool actually returned, or say if you couldn't use it.
 
-**Read a post**
+**What to look for:** Reading returns a short preview rather than the whole demo post. Searching returns two matches without any post text.
 
-> Use CiteSpool to read this X post: [paste the X link]. Tell me what it says, link to the source, and say if you got the full post, a preview, or no text.
-
-**Find posts about a topic**
-
-> Use CiteSpool to find public X posts about [type a topic]. Give me the original links and tell me which ones you could actually read.
-
-## How to read the answer
-
-For example, one result might be marked **Post body found**, while the next is **Link only**. You can quote what was actually retrieved and leave out what could not be read. A matching post ID tells you that the right source was found; you'll still want to verify the claim.
-
-**Private preview:** The current demonstration uses fictional examples, not live X results. Public access is not available.
+This demo uses fictional examples, not live X posts. It is only available to the preview owner.
 
 [Project notes](docs/maintainer-preview.md)
