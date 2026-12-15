@@ -214,13 +214,13 @@ function fromEmbed(data,id) {
   });
 }
 
-export async function readPost(input, request = nativeFetch, absoluteDeadline = Infinity) {
+export async function readPost(input, request = nativeFetch, absoluteDeadline = Infinity, {fxOnly=false} = {}) {
   const id = parsePost(input);
   const handle = new URL(input).pathname.split('/')[1];
   const canonical = 'https://x.com/' + handle + '/status/' + id;
   const sources = [
     ['fx','https://api.fxtwitter.com/2/status/' + id,fromFx],
-    ['oembed','https://publish.x.com/oembed?url=' + encodeURIComponent(canonical) + '&omit_script=true&dnt=true',fromEmbed]
+    ...(!fxOnly ? [['oembed','https://publish.x.com/oembed?url=' + encodeURIComponent(canonical) + '&omit_script=true&dnt=true',fromEmbed]] : [])
   ];
   const attempts = [];
   const deadline = Math.min(Date.now()+20000,absoluteDeadline);
