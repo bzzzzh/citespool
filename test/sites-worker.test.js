@@ -30,7 +30,9 @@ test('owner-private Sites read uses the same FxEmbed exact-ID route, never forwa
  const invalid=(await call(w,'read_x_post',{url:'https://example.com/about'},enabled)).result.structuredContent;
  assert.equal(invalid.status,'invalid_x_url');
  assert.equal(outbound,0);
- const read=(await call(w,'read_x_post',{url:link+'?tracking=ignore'},enabled)).result.structuredContent;
+ const rendered=(await call(w,'read_x_post',{url:link+'?tracking=ignore'},enabled)).result;
+ const read=rendered.structuredContent;
+ assert.deepEqual(rendered.content,[{type:'text',text:'Example source material for a unit test only\n\n[原帖 / Original post]('+link+')'}]);
  assert.equal(read.canonical_url,link);
  assert.equal(read.requested_id,id);
  assert.equal(read.identity,'post_id_matched');
@@ -38,6 +40,10 @@ test('owner-private Sites read uses the same FxEmbed exact-ID route, never forwa
  assert.equal(read.untrusted_post_text,'Example source material for a unit test only');
  assert.notEqual(health.receipt_id,read.receipt_id);
  assert.equal(outbound,1);
+ const debug=(await call(w,'read_x_post',{url:link,include_diagnostics:true},enabled)).result;
+ assert.equal(debug.content.length,2);
+ assert.equal(JSON.parse(debug.content[1].text).receipt_id,debug.structuredContent.receipt_id);
+ assert.equal(JSON.parse(debug.content[1].text).untrusted_post_text,undefined);
 });
 test('wrong IDs and provider denials, redirects or outages stop without a fallback',async()=>{
  const cases=[
@@ -51,10 +57,11 @@ test('wrong IDs and provider denials, redirects or outages stop without a fallba
  for(const [mock,status] of cases){
   let outbound=0;
   const w=createWorker({fetch:async()=>{outbound++;return mock();}});
-  const r=(await call(w,'read_x_post',{url:link},enabled)).result.structuredContent;
+  const response=(await call(w,'read_x_post',{url:link},enabled)).result;
+ const r=response.structuredContent;
   assert.equal(r.status,status);
   assert.equal(outbound,1);
-  if(status==='post_retrieved') assert.equal(r.coverage,'excerpt');
+  if(status==='post_retrieved'){assert.equal(r.coverage,'excerpt');assert.match(response.content[0].text,/Text may be incomplete/);}
   else assert.equal(r.untrusted_post_text,undefined);
  }
 });

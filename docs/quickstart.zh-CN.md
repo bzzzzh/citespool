@@ -4,6 +4,18 @@
 
 CiteSpool 是一个独立工具，目标是在 ChatGPT 对话中读取和搜索公开 X 帖子。结果保留原帖链接，并区分全文、预览和搜索结果。它不是通用网页阅读器。
 
+## 用法示例
+
+新开一个 ChatGPT 对话，先从 **+** 或 **@** 选中 **CiteSpool Personal**。把占位文字换成公开 X 原帖链接。
+
+```text
+@CiteSpool Personal 读这条公开 X 帖，只显示正文和原帖链接：<粘贴 X 帖子链接>
+@CiteSpool Personal 搜索「Artemis II 月球任务」，列出 3 条相关 X 帖链接。
+@CiteSpool Personal 搜索「OpenAI Codex 更新」，读取最相关的 2 条帖子，逐条给正文和原帖链接；读不到正文就直说。
+```
+
+需要工具回执或其他诊断信息时，单独问即可。
+
 ## 从 GitHub 开始：复制到 ChatGPT Work 的提示词
 
 > 项目来源只用 **https://github.com/bzzzzh/citespool**。请在这个 Work 对话中，用官方 Sites 构建和托管工具，从当前 main 创建或复用我的 **仅所有者可见** CiteSpool Personal MCP。按仓库的 Sites Worker 入口运行 `npm test` 和 `npm run build:sites`，用 `.openai/hosting.json` 配置和 `POST /mcp`。不要公开发布，不要替换我以前的工具，不买 X API，也不要用网页搜索代替。确认 Sites 权限仅所有者可见后，在这个私人后端设置环境变量 `CITESPOOL_PRIVATE_FX_READ=1`；公开部署不要设置。核实 `citespool_health` 显示 `fxembed_public_post`，以及 `read_x_post` 工具已出现。如果你能调用工具，自己用一条公开 X 链接验收，报告实际覆盖和回执，不要让我重复跑诊断。然后告诉我是否需要在网页新对话点 Install 或 Connect。若当前对话没有 Sites 托管工具，或某一步失败，就说明确切卡点并停下，不要编造 URL、插件或回执。
@@ -13,9 +25,9 @@ CiteSpool 是一个独立工具，目标是在 ChatGPT 对话中读取和搜索�
 ## 在网页 ChatGPT 使用私人插件
 
 1. 打开 [ChatGPT Plugins](https://chatgpt.com/plugins) → **Personal（个人）→ Created by you（由你创建）**，找到私有的 **CiteSpool Personal**。若显示 **Install（安装）** 或 **Connect（连接）**，点击即可。还没看到条目？先运行上面的 GitHub 提示词，再回到这一步。
-2. 新开一个对话；若有 **Chat** 和 **Work** 两个选项，选 **Work**。在 **+** 或 **@** 里选 **CiteSpool Personal**。直接发一条公开 X 原帖链接，或说你想搜什么帖子。不必再跑合成样本或健康检查。
+2. 新开普通 ChatGPT 对话。**Work** 仅用于上面的首次部署。在 **+** 或 **@** 里选 **CiteSpool Personal**。直接发一条公开 X 原帖链接，或说你想搜什么帖子。不必再跑合成样本或健康检查。
 
-私人读帖工具通过 [FxEmbed 公开接口](https://docs.fxembed.com/api/introduction/)按链接读取单帖，不需要 X API 密钥。匹配到帖子时，结果包含正文或节选、原帖链接、来源及回执。不是每条都能读，来源报错会停止，不换其他来源。读到帖子不等于内容已经核实。
+私人读帖工具通过 [FxEmbed 公开接口](https://docs.fxembed.com/api/introduction/)按链接读取单帖，不需要 X API 密钥。匹配到帖子时，默认只显示正文和原帖链接；如果只有节选，会简短注明。不是每条都能读，来源报错会停止，不换其他来源。读到帖子不等于内容已经核实。
 
 ### 可选：用 Plugin Creator 打包已注册连接
 
