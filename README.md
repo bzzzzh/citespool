@@ -2,21 +2,30 @@
 
 [简体中文](docs/quickstart.zh-CN.md)
 
-**Ask about X posts without leaving ChatGPT.** CiteSpool is designed for regular ChatGPT conversations: paste a public X link to ask what a post says, or look for posts about a topic. Then follow up in the same chat.
+**Check the source before you trust the claim.** CiteSpool helps you trace public information and compare evidence in a ChatGPT conversation. Public X links are one example. It keeps the original link when available and shows what it found, so you can tell a source from a search result or a summary.
 
-**A note on sources.** CiteSpool is independent, not an official X tool. It is designed for public sources it is permitted to use. Not every post is readable, and full text is not guaranteed. Keyword results come from a web index, not a live or complete search of X. See [privacy and third-party content](SECURITY.md) for how data and content rights are handled.
+## First-time setup in ChatGPT
 
-## Ask in your own words
+For a new account, setup requires an approved [ChatGPT Plugins listing](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). When CiteSpool has a listing available to your account:
 
-Examples for a conversation where CiteSpool is available:
+1. Open the listing in ChatGPT and select **Install**, then **Connect** if prompted.
+2. Start a regular ChatGPT conversation, pick CiteSpool from **+** or with **@**, and ask a question. In another new chat, select it the same way.
 
-- **Read a post:** “What does this say? [paste a public X link]”
-- **Find posts:** “Find posts about running AI models on Windows.”
-- **Compare perspectives:** “Where do these posts disagree? [paste two public X links]”
-- **Make it useful:** “I want to try this on my laptop. What should I check first?”
+Pasting a GitHub link into a chat does not add the plugin.
 
-These are example questions, not installation steps.
+## What you can ask
 
-## Know what you’re looking at
+Once CiteSpool is available in your conversation, use your own words. For example:
 
-CiteSpool is designed to show the original link when available and label what it found: post text, a preview, a link or metadata only, or no readable source. Reading a post does not verify its claims. Ask for independent sources if you want a fact-check; advice and reply drafts should stay separate from what the author said.
+- “What’s the source for this public link?”
+- “Find candidate sources about running AI models on Windows.”
+- “Where do these two sources disagree?”
+- “Given my goal, what should I check first?”
+
+The examples illustrate the workflow. What you can retrieve depends on the available sources.
+
+## What the results mean
+
+A lookup may return post text, a preview, a link or basic details only, or no readable source. Keyword results come from a web index and may be incomplete. Reading what an author wrote is separate from checking a claim against independent sources. Advice and draft replies should be labeled separately.
+
+CiteSpool is independent and is not an official X tool. A deployment should use only public sources authorized for the intended use. The repository’s [MIT license](LICENSE) covers the code, not access to or reuse of third-party content. See [privacy and third-party content](SECURITY.md).

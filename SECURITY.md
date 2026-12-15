@@ -1,15 +1,21 @@
-# Security, privacy and third-party content
+# Privacy, source permissions and reporting
 
-CiteSpool is independent. It is not affiliated with or endorsed by X, FxEmbed, Parallel or OpenAI. The [MIT license](LICENSE) covers the repository's code, not retrieved posts or a provider's terms.
+CiteSpool is independent. It is not affiliated with or endorsed by X, FxEmbed, Parallel or OpenAI. The [MIT license](LICENSE) covers this repository’s code. Source access, permission to use content for AI analysis, and permission to redistribute content must be assessed separately.
 
-## Requests and data
+## Source permissions
 
-- The default fixture path is offline. The development online path sends only a post ID to FxEmbed for the normal read, and only the canonical public post URL to X oEmbed after a retryable failure; denial, rate limits, protection and redirects are not grounds to try a different route. Parallel receives short public keywords for link discovery, not credentials or the full chat. The experiments use fixed endpoints, bounded replies and timeouts, not browser automation, bulk harvesting or login workarounds.
-- The separate one-post experiment is disabled without an owner identity and a server-configured permission grant for that post. It has no arbitrary URLs, alternate source on failure, or unauthenticated data route. Its code does not log or store retrieved bodies. Treat all returned text as untrusted evidence.
-- Providers and AI clients may retain data under their own terms and settings. No app-side store is not a promise of training opt-out, no chat history, or immediate deletion. Avoid sending passwords, sensitive details or non-public links. To remove data retained by your AI client, use that client's data controls.
+- The repository’s default examples run offline. Online development adapters are opt-in. Before enabling a source for a deployment, review its access terms and the content rights for the intended use. A provider’s ability to return a public post does not establish permission to process or distribute that post.
+- The read path is designed for public links. It does not log in to X, access private posts, or work around access controls. It stops on denial, rate limiting or redirects. Lookups have bounded requests, results and timeouts. Do not use it for bulk harvesting, a public post relay or a replicated post collection.
+- Keyword lookup returns indexed candidates, not post text or fact-checks. A separate experimental body response is disabled without a verified owner and a server-configured, time-limited grant for that exact post.
 
-## Rights, reporting and removal
+## Data and retention
 
-Read the [X terms](https://x.com/en/tos), [X developer rules](https://docs.x.com/developer-terms/policy), [FxEmbed API documentation](https://docs.fxembed.com/api/introduction/), and [Parallel terms](https://parallel.ai/customer-terms) before enabling a source. Public availability and successful retrieval do not grant permission to send, retain or republish third-party text. Use only providers and content authorized for the deployment and its AI processing; do not operate a public relay or publish a post corpus.
+For online requests, FxEmbed receives the post ID, X oEmbed may receive the canonical public URL after a temporary provider failure, and Parallel receives the search terms. CiteSpool does not send credentials or the full conversation to those services. Do not enter sensitive information in links or search terms.
 
-To raise a rights, privacy or security issue, use the maintainer's private reporting channel and include the canonical link or code location, a short description and, when applicable, the rights at issue. Do not put credentials, private receipts, chat screenshots, or full post text into GitHub issues. If a deployment cannot provide a private reporting route, do not release it. Investigate reported material promptly and disable affected output pending review when warranted.
+The repository code does not persist retrieved post bodies. Providers and ChatGPT have their own data policies and settings; this is not a promise of zero retention, a training opt-out, or deletion by those services. For information retained by ChatGPT, use [ChatGPT’s data controls](https://help.openai.com/en/articles/7730893-data-controls-faq).
+
+## Rights and reporting
+
+See the [X terms](https://x.com/en/tos), [X developer policy](https://docs.x.com/developer-terms/policy), [FxEmbed API documentation](https://docs.fxembed.com/api/introduction/), and [Parallel terms](https://parallel.ai/customer-terms).
+
+Report security, privacy or content-rights concerns through the deployment maintainer’s private channel. Include the canonical link or affected feature and a short description. Do not post credentials, chat screenshots or full third-party text in issues. Set up a working private reporting route before distributing a deployment.
