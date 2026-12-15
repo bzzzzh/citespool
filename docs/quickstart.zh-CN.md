@@ -13,7 +13,13 @@ CiteSpool 是一个独立工具，目标是在 ChatGPT 对话中读取和搜索�
 
 这一版的私人插件能搜索真实 X 候选链接，并提供合成样本读取。它暂时不返回任意真实 X 原帖正文。先用网页端测，不保证手机端可用。
 
-### GitHub 链接和 Plugin Creator 提示词
+### 从 GitHub 开始：复制到 ChatGPT Work 的提示词
+
+> 项目来源只用 **https://github.com/bzzzzh/citespool**。请在这个 Work 对话中，用官方 Sites 构建和托管工具，从当前 main 创建或复用我的 **仅所有者可见** CiteSpool Personal MCP。按仓库的 Sites Worker 入口运行 `npm test` 和 `npm run build:sites`，用 `.openai/hosting.json` 配置和 `POST /mcp`。不要公开发布，不要替换我以前的工具，不买 X API，也不要用网页搜索代替。请核实部署成功、Sites 生成了私人插件、三个 MCP 工具可见；如果能调用，给我一个真实的 `citespool_health` 回执。然后告诉我是否需要在网页新对话点 Install 或 Connect。若当前对话没有 Sites 托管工具，或某一步失败，就说明确切卡点并停下，不要编造 URL、插件或回执。
+
+这个提示词可以让具备对应工具的 Work 对话替你完成配置；提示词本身不会安装。已经有私有插件条目时，直接用上面的步骤测试，不要重复创建。
+
+### 可选：用 Plugin Creator 打包已注册连接
 
 项目链接：`https://github.com/bzzzzh/citespool`。仅粘贴这个链接或提示词，不会自动部署、注册或安装。上面的 Sites 私有部署本身会生成插件，不需要 Creator。只有在你另有可连接的远程 MCP、已按[官方个人插件步骤](https://developers.openai.com/plugins/quickstart)完成注册、拿到 `plugin_asdk_app_...` ID 后，才用下面的提示词做可选的[打包步骤](https://developers.openai.com/plugins/build/plugins#package-with-plugin-creator)。
 

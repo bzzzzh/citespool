@@ -13,7 +13,13 @@ CiteSpool is an independent tool for reading public X posts and searching for th
 
 The personal backend exposes indexed search and synthetic read only. It does not return arbitrary real X post bodies. If you can run the CLI or stdio MCP locally, that alone does not establish that ordinary ChatGPT can use them.
 
-### GitHub and Plugin Creator
+### Copy into ChatGPT Work to prepare the private plugin from GitHub
+
+> Use **https://github.com/bzzzzh/citespool** as the only project source. In this Work chat, use the official Sites build and hosting tools to create or reuse my **private, owner-only** CiteSpool Personal MCP backend from the current main commit. Follow the repository's Sites Worker build (`npm test`, `npm run build:sites`, `.openai/hosting.json`, `POST /mcp`). Do not make it public, replace any old plugin, use a paid X API, or substitute web search. Verify deployment, the private site-generated plugin entry, the three MCP tools, and a `citespool_health` receipt if tools allow. Then tell me how to Install or Connect in a new browser chat if needed. If you cannot use the Sites hosting tools, or a step fails, name that step and stop; do not fabricate a URL, plugin, or receipt.
+
+The prompt can instruct a Work assistant with the right tools to do the setup for you; it is not itself an installer. The result depends on the tools that conversation can access. If the private plugin is already ready, use the web test above instead of creating another one.
+
+### Optional: package an existing connection with Plugin Creator
 
 Repository URL: `https://github.com/bzzzzh/citespool`. Pasting the URL or a prompt into an ordinary chat does not deploy, register, or install a plugin. The Sites route already creates a private plugin; no Creator step is needed. For an independently hosted, reachable, compatible MCP server, the [official personal setup](https://developers.openai.com/plugins/quickstart) provides **Add custom MCP server → Create as a plugin**. [Plugin Creator](https://developers.openai.com/plugins/build/plugins#package-with-plugin-creator) is optional after registration for packaging skills; it needs the registered MCP ID, not just the repo URL.
 
