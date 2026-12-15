@@ -1,1 +1,25 @@
-{"name":"citespool","version":"0.1.0","type":"module","private":true,"license":"MIT","engines":{"node":">=22"},"bin":{"citespool":"bin/citespool.js"},"scripts":{"test":"node --test","mcp":"node src/mcp.js"},"files":["bin/","src/","README.md","LICENSE","SECURITY.md","CONTRIBUTING.md","CHANGELOG.md","ROADMAP.md","ARCHITECTURE.md","DECISIONS.md","PROGRESS.md","BENCHMARK.md","AUDIT.md","docs/"]}
+{
+  "name": "citespool",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "citespool": "bin/citespool.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "mcp": "node src/mcp.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "docs/quickstart.zh-CN.md"
+  ]
+}
