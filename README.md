@@ -2,19 +2,21 @@
 
 [简体中文](docs/quickstart.zh-CN.md)
 
-**An X post is the start of a conversation, not another tab.**
+**Ask about X posts without leaving ChatGPT.** CiteSpool is designed for regular ChatGPT conversations: paste a public X link to ask what a post says, or look for posts about a topic. Then follow up in the same chat.
 
-CiteSpool is designed to let you ask about X directly in ChatGPT. Paste a post to make sense of it, find posts without scrolling a feed, or ask what a discussion means for something you're working on.
+**A note on sources.** CiteSpool is independent, not an official X tool. It is designed for public sources it is permitted to use. Not every post is readable, and full text is not guaranteed. Keyword results come from a web index, not a live or complete search of X. See [privacy and third-party content](SECURITY.md) for how data and content rights are handled.
 
 ## Ask in your own words
 
-- **Unpack a post:** “What does this say? [paste an X link]”
-- **Find posts:** “What are developers on X saying about running AI models on Windows?”
-- **Compare two perspectives:** “Where do these posts disagree? [paste two X links]”
-- **Make it useful:** “I want to try this on my laptop. What would I need, and is it worth trying?”
+Examples for a conversation where CiteSpool is available:
 
-Those are examples of what to ask, not setup commands. In a ChatGPT conversation with CiteSpool connected, you can select it from the available tools to request a new lookup.
+- **Read a post:** “What does this say? [paste a public X link]”
+- **Find posts:** “Find posts about running AI models on Windows.”
+- **Compare perspectives:** “Where do these posts disagree? [paste two public X links]”
+- **Make it useful:** “I want to try this on my laptop. What should I check first?”
 
-## Know what you're looking at
+These are example questions, not installation steps.
 
-A result points back to the original post and distinguishes retrieved text, a preview, a link, or a failed read. Ask which claims can be confirmed if you want a fact-check. An interpretation, recommendation, or reply draft should be separate from what the author said.
+## Know what you’re looking at
+
+CiteSpool is designed to show the original link when available and label what it found: post text, a preview, a link or metadata only, or no readable source. Reading a post does not verify its claims. Ask for independent sources if you want a fact-check; advice and reply drafts should stay separate from what the author said.
