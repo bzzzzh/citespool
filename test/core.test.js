@@ -112,3 +112,16 @@ test('MCP handshake, framing, recovery and fixture call',()=>{
  assert.equal(invalid.error.code,-32602);assert.equal(overlong.error.code,-32700);assert.deepEqual(pong.result,{});
  assert.equal(search.result.structuredContent.trust,'untrusted_data');assert.deepEqual(JSON.parse(search.result.content[0].text),search.result.structuredContent);assert.equal(extra.length,0);
 });
+
+test('non-X web pages are rejected before outbound traffic',async()=>{
+ for(const online of [false,true]){
+  const calls=[];
+  const c=makeClient({online,fetch:async input=>{calls.push(String(input));return json({},500);}});
+  for(const input of ['https://example.com/about',url(A,'example.com')]){
+   const result=await c.read(input);
+   assert.equal(result.retrieval,'failed');
+   assert.equal(result.post,undefined);
+  }
+  assert.deepEqual(calls,[]);
+ }
+});
