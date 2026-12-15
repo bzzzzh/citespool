@@ -4,6 +4,12 @@
 
 Paste an X link or ask what people are saying about a topic. Get the original links and see what ChatGPT actually found: the post body, only a preview, or just an indexed link.
 
+## Why CiteSpool
+
+ChatGPT web search can find indexed public X posts and third-party previews. For a less-indexed public post, it may find only a link or no text at all. Even a popular post can show up as a snippet, not the original body.
+
+When the original post and permitted public web lookup aren’t enough, the intended CiteSpool workflow tries another authorized source if available. It keeps the source link, checks the post ID when the source supplies one, and reports **body**, **preview**, **link only**, or **unavailable**. That tells you what you can actually quote. It doesn’t promise to recover a post, retrieve private or removed content, or verify a claim just because the ID matched.
+
 ## Once a public listing is available
 
 **Not available to install today.** This GitHub repository is private, and CiteSpool has no public listing in the ChatGPT Plugins Directory. Even a public GitHub link would share the project, not add the plugin to your account.
@@ -37,15 +43,13 @@ For new chats, optionally add the preference to [Custom Instructions](https://he
 
 ## How it works
 
-The standalone prototype uses Parallel to find candidate links and FxEmbed to look up a known post when available. The private ChatGPT preview uses fictional examples and does not call either service.
+The standalone prototype uses Parallel to find candidate links and FxEmbed to look up a known post when available. Those prototype integrations have not been cleared for a public CiteSpool plugin. The private ChatGPT preview uses fictional examples and does not call either service.
 
 ## See the difference
 
 - **Check a launch rumor.** Open the original post first. If only the link is available, say so and check the date separately against official release notes.
 - **Collect links for a tech roundup.** Separate posts you can read from links that only appeared in search results.
 - **Compare two posts.** Read what each one actually says. Matching a post ID helps identify the right source; it does not verify a claim.
-
-CiteSpool is designed to make those gaps visible. For example, an answer can say “preview only” or “link found; no text retrieved” instead of making both look like fully sourced quotes.
 
 ### One-message private demo
 
