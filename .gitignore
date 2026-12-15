@@ -2,3 +2,10 @@
 .openai/
 node_modules/
 *.tgz
+
+# Keep authorization material, exact receipts and private screenshots local.
+.private/
+.sites-runtime/
+*.grant.json
+*.receipt.json
+*.private.png
