@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "citespool-research",
+  "version": "0.1.0",
+  "description": "Private guidance template for finding public X posts and composing source-grounded research briefs."
+}
