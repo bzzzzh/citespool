@@ -12,12 +12,16 @@
 
 以后在同一个对话，**直接贴链接**，或发 **`搜 X：本地模型发布`**。如果已能使用 CiteSpool，想明确点名，可发 **`CiteSpool：链接或关键词`**。
 
-想在新对话也沿用？如果账号支持且开启了[记忆](https://help.openai.com/en/articles/8590148-memory-in-chatgpt)，可以请 ChatGPT 记住这条偏好。没记住就再贴一次。记忆不会安装插件，也不保证自动调用。
+想在新对话也沿用？可以把偏好放进[自定义指令](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)，或在账号支持并开启[记忆](https://help.openai.com/en/articles/8590148-memory-in-chatgpt)时请 ChatGPT 记住。没带过来，直接再贴一次。保存偏好不会安装插件，也不保证自动调用。
 
 ## 怎么添加
 
 - **自己的私有预览：** 本人在 Ping 里无需手动添加，就能用已经出现的预览。其他界面如果显示你有权限的 CiteSpool 卡片，只有看见 **安装** 或 **连接** 按钮时才需要点。这个版本只跑合成演示。
 - **普通用户：** 目前还没有公开安装入口。可以先把开头那段用于 [ChatGPT 网页搜索](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt)，这只是在查网页，不是在运行 CiteSpool。参见 [ChatGPT 插件说明](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)。
+
+## 它怎么工作
+
+独立原型用 Parallel 找候选链接，需要读取已知帖子时尝试用 FxEmbed。当前私有 ChatGPT 预览只用虚构样本，不调用这两个来源。
 
 ## 适合做什么
 

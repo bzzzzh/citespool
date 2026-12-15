@@ -12,12 +12,16 @@ Copy this message into ChatGPT:
 
 Then, in the same chat, just **paste the link** or type **`Search X: local model releases`**. If CiteSpool is already available and you want to ask for it by name, try **`CiteSpool: [link or topic]`**.
 
-If you want to reuse the preference in new chats, ask ChatGPT to remember it if [Memory](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) is available and on. You can always paste it again. A prompt or a saved preference doesn’t install a plugin, guarantee it will run, or make a private post public.
+For new chats, optionally add the preference to [Custom Instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), or ask ChatGPT to remember it if [Memory](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) is available and on. You can always paste it again. A saved preference doesn’t install a plugin, guarantee it will run, or make a private post public.
 
 ## Add CiteSpool when it’s offered
 
 - **Private preview:** The owner could use it in Ping without manually adding it there. If the preview is offered in your own ChatGPT account, open its plugin card and choose **Install** or **Connect** only if shown. Use it for the fictional demo below, not live X.
 - **Public use:** There is no public CiteSpool listing today. In the meantime you can use the prompt with [ChatGPT web search](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt), rather than adding anything. That workflow uses Web Search, not CiteSpool. See [how ChatGPT plugin access works](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+
+## How it works
+
+The standalone prototype uses Parallel to find candidate links and FxEmbed to look up a known post when available. The private ChatGPT preview uses fictional examples and does not call either service.
 
 ## See the difference
 
