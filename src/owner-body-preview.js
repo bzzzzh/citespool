@@ -8,6 +8,7 @@ const SUPPORTED_BASIS = new Set(['author_consent', 'publisher_license']);
 const FX = 'https://api.fxtwitter.com/2/status/';
 const STATUS_URL = /^https:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([a-zA-Z0-9_]{1,15})\/status\/([0-9]{2,20})\/?(?:\?[^#\r\n]*)?(?:#[^\r\n]*)?$/;
 const MAX_TEXT_POINTS = 8000;
+const MAX_GRANT_MS = 10 * 60 * 1000;
 const isString = (x, max) => typeof x === 'string' && x.length <= max && x.trim().length > 0;
 function parse(value) {
   if (!isString(value, 2048)) return null;
@@ -17,16 +18,19 @@ function parse(value) {
 const fail = (code) => ({ status: 'not_delivered', error: { code } });
 
 export function createOwnerBodyRead({ ownerId, grant, createClient,
-  request = globalThis.fetch, makeReceipt = () => globalThis.crypto.randomUUID()
+  request, now = Date.now, makeReceipt = () => globalThis.crypto.randomUUID()
 } = {}) {
   const target = parse(grant?.url);
+  const expiresAt = grant?.expiresAt;
   const enabled = isString(ownerId, 256) && target !== null &&
     SUPPORTED_BASIS.has(grant?.basis) && isString(grant?.reference, 500) &&
     typeof createClient === 'function' && typeof request === 'function' &&
+    Number.isSafeInteger(expiresAt) && typeof now === 'function' &&
     typeof makeReceipt === 'function';
+  const grantCurrent = () => { const t = now(); return Number.isSafeInteger(t) && expiresAt > t && expiresAt - t <= MAX_GRANT_MS; };
 
   return async function readForOwner({ viewerId, url } = {}) {
-    if (!enabled || viewerId !== ownerId) return fail('not_authorized');
+    if (!enabled || viewerId !== ownerId || !grantCurrent()) return fail('not_authorized');
     const supplied = parse(url);
     if (!supplied || supplied.id !== target.id || supplied.handle !== target.handle) {
       return fail('outside_approved_sample');
@@ -60,6 +64,7 @@ export function createOwnerBodyRead({ ownerId, grant, createClient,
       if (r.completeness_basis !== 'post_body' || r.completeness !== 'full' ||
           !isString(r.post.text, 2 * MAX_TEXT_POINTS) ||
           [...r.post.text].length > MAX_TEXT_POINTS) return fail('provider_body_not_complete');
+      if (!grantCurrent()) return fail('authorization_expired');
       const receipt = makeReceipt();
       if (!isString(receipt, 128)) return fail('receipt_unavailable');
       return {
