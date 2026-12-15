@@ -4,20 +4,20 @@
 
 CiteSpool 是一个独立工具，目标是在 ChatGPT 对话中读取和搜索公开 X 帖子。结果保留原帖链接，并区分全文、预览和搜索结果。它不是通用网页阅读器。
 
+## 从 GitHub 开始：复制到 ChatGPT Work 的提示词
+
+> 项目来源只用 **https://github.com/bzzzzh/citespool**。请在这个 Work 对话中，用官方 Sites 构建和托管工具，从当前 main 创建或复用我的 **仅所有者可见** CiteSpool Personal MCP。按仓库的 Sites Worker 入口运行 `npm test` 和 `npm run build:sites`，用 `.openai/hosting.json` 配置和 `POST /mcp`。不要公开发布，不要替换我以前的工具，不买 X API，也不要用网页搜索代替。请核实部署成功、Sites 生成了私人插件、三个 MCP 工具可见；如果能调用，给我一个真实的 `citespool_health` 回执。然后告诉我是否需要在网页新对话点 Install 或 Connect。若当前对话没有 Sites 托管工具，或某一步失败，就说明确切卡点并停下，不要编造 URL、插件或回执。
+
+这个提示词可以让具备对应工具的 Work 对话替你完成配置；提示词本身不会安装。已经有私有插件条目时，直接用上面的步骤测试，不要重复创建。
+
 ## 在网页 ChatGPT 测试私人插件
 
-1. 打开 [ChatGPT Plugins](https://chatgpt.com/plugins) → **Personal（个人）→ Created by you（由你创建）**，找到私有的 **CiteSpool Personal**。若显示 **Install（安装）** 或 **Connect（连接）**，点击即可。没看到条目先停下来：GitHub 仓库地址不是插件入口，必须先有本项目的私有部署。
+1. 打开 [ChatGPT Plugins](https://chatgpt.com/plugins) → **Personal（个人）→ Created by you（由你创建）**，找到私有的 **CiteSpool Personal**。若显示 **Install（安装）** 或 **Connect（连接）**，点击即可。还没看到条目？先运行上面的 GitHub 提示词，再回到这一步。
 2. 打开一个普通新对话。如果看到 **Chat** 和 **Work** 两个选项，选 **Work**。然后从 **+** 或 **@** 选 **CiteSpool Personal**，复制：「请实际调用 CiteSpool Personal 的 `citespool_health`，给我工具返回的版本和回执编号。不要用网页搜索或编造回执。」
 3. 再发：「请调用 `read_x_test_fixture`，链接是 `https://x.com/fixture/status/2130000000000000001`。样本说的是什么？附上工具回执，并标注它是合成样本。」预期内容是 **citing evidence（引用证据）**。通过只说明插件确实被调用，不代表读到了 X 的真实帖子。
 4. 测真实索引：「请用 `search_x_posts` 搜 ‘OpenAI Codex Windows’，最多给 3 条公开 X 候选帖链接，附上回执。没有结果或报错就照实说，不要用网页搜索替代。」
 
 这一版的私人插件能搜索真实 X 候选链接，并提供合成样本读取。它暂时不返回任意真实 X 原帖正文。先用网页端测，不保证手机端可用。
-
-### 从 GitHub 开始：复制到 ChatGPT Work 的提示词
-
-> 项目来源只用 **https://github.com/bzzzzh/citespool**。请在这个 Work 对话中，用官方 Sites 构建和托管工具，从当前 main 创建或复用我的 **仅所有者可见** CiteSpool Personal MCP。按仓库的 Sites Worker 入口运行 `npm test` 和 `npm run build:sites`，用 `.openai/hosting.json` 配置和 `POST /mcp`。不要公开发布，不要替换我以前的工具，不买 X API，也不要用网页搜索代替。请核实部署成功、Sites 生成了私人插件、三个 MCP 工具可见；如果能调用，给我一个真实的 `citespool_health` 回执。然后告诉我是否需要在网页新对话点 Install 或 Connect。若当前对话没有 Sites 托管工具，或某一步失败，就说明确切卡点并停下，不要编造 URL、插件或回执。
-
-这个提示词可以让具备对应工具的 Work 对话替你完成配置；提示词本身不会安装。已经有私有插件条目时，直接用上面的步骤测试，不要重复创建。
 
 ### 可选：用 Plugin Creator 打包已注册连接
 
