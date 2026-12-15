@@ -8,6 +8,8 @@ import { createOwnerBodyRead } from '../src/owner-body-preview.js';
 const ID = '9999999999999999999';
 const URL = 'https://x.com/synthauthor/status/' + ID;
 const OWNER = 'fixture-owner';
+const NOW = 1_800_000_000_000;
+const grantFor = (expiresAt = NOW + 1000) => ({ url: URL, basis: 'author_consent', reference: 'fixture-only', expiresAt });
 const sample = { id: ID, url: URL, text: 'Synthetic content for one read only.',
   author: { screen_name: 'synthauthor', name: 'Synthetic fixture' } };
 const body = (record) => new Response(JSON.stringify({ code: 200, status: record }), {
@@ -15,11 +17,11 @@ const body = (record) => new Response(JSON.stringify({ code: 200, status: record
 });
 const ownerArgs = { url: URL, viewerId: OWNER };
 
-function preview({ grant = { url: URL, basis: 'author_consent', reference: 'fixture-only' },
+function preview({ grant = grantFor(), now = () => NOW,
   respond = () => body(sample), client = makeClient, makeReceipt = () => 'fixture-receipt'
 } = {}) {
   const outbound = [];
-  const read = createOwnerBodyRead({ ownerId: OWNER, grant, createClient: client, makeReceipt,
+  const read = createOwnerBodyRead({ ownerId: OWNER, grant, createClient: client, makeReceipt, now,
     request: async (url, init) => {
       outbound.push({ url, init });
       return respond();
@@ -107,4 +109,41 @@ test('the body cap counts code points and never silently clips', async () => {
   const out = await p2.read(ownerArgs);
   assert.equal(out.error.code, 'provider_body_not_complete');
   assert.equal(Object.hasOwn(out, 'body_untrusted'), false);
+});
+
+test('expired, excessively long, and transport-less grants fail closed', async () => {
+  for (const grant of [grantFor(NOW), grantFor(NOW + 600_001)]) {
+    const p = preview({ grant });
+    assert.equal((await p.read(ownerArgs)).error.code, 'not_authorized');
+    assert.equal(p.outbound.length, 0);
+  }
+  const noTransport = createOwnerBodyRead({ ownerId: OWNER, grant: grantFor(),
+    now: () => NOW, createClient: () => assert.fail('must not initialize a provider'),
+  });
+  assert.equal((await noTransport(ownerArgs)).error.code, 'not_authorized');
+});
+
+test('a grant can expire in flight without exposing the retrieved body', async () => {
+  let time = NOW;
+  const p = preview({ now: () => time, respond: () => {
+    time += 1001;
+    return body(sample);
+  } });
+  const out = await p.read(ownerArgs);
+  assert.equal(out.error.code, 'authorization_expired');
+  assert.equal(Object.hasOwn(out, 'body_untrusted'), false);
+  assert.equal(p.outbound.length, 1);
+});
+
+test('explicit access and rate refusals, or egress denial, never leak or fall back', async () => {
+  for (const status of [401, 403, 451, 429, 'egress']) {
+    const p = preview({ respond: () => {
+      if (status === 'egress') throw new Error('Outbound denied by network policy');
+      return new Response('synthetic denial', { status });
+    } });
+    const out = await p.read(ownerArgs);
+    assert.equal(out.error.code, 'provider_body_unavailable');
+    assert.equal(Object.hasOwn(out, 'body_untrusted'), false);
+    assert.equal(p.outbound.length, 1);
+  }
 });
