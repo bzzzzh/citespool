@@ -4,15 +4,24 @@
 
 CiteSpool is an independent tool for reading public X posts and searching for them from a ChatGPT conversation. It keeps the original post link and distinguishes a full post, a preview, and a search result. It is not a general website reader.
 
-## ChatGPT availability
+## Try the personal plugin
 
-The repository contains X reading and search code with CLI and MCP entry points. Public installation in ordinary ChatGPT has not been verified. Pasting the repository URL, saying “CiteSpool,” or pasting a README prompt does not currently install or deploy it. A GitHub repository is not an installed ChatGPT tool.
+1. Open [ChatGPT Plugins](https://chatgpt.com/plugins) on the web. Under **Personal → Created by you**, find the private **CiteSpool Personal** plugin created by a Sites deployment of this repository. Select **Install** or **Connect** only if prompted. If there is no such listing, stop: a reachable deployment and plugin entry are required.
+2. Start a new ordinary chat. If ChatGPT shows separate **Chat** and **Work** modes, select **Work**. Then select **CiteSpool Personal** with **+** or **@**, and paste: “Use CiteSpool Personal and call `citespool_health`. Return the version and receipt ID from the actual tool result. Do not use web search or invent a receipt.”
+3. Then paste: “Use `read_x_test_fixture` with `https://x.com/fixture/status/2130000000000000001`. What is the sample about? Include its receipt ID and label it synthetic.” The answer should say **citing evidence**. This tests real tool invocation, not reading a live X post.
+4. Try a real indexed search: “Use `search_x_posts` to find up to three public X post links for OpenAI Codex Windows. Give the receipt and label these as candidates, not verified post bodies.” No links or an error is possible; don't substitute web search when checking the plugin.
 
-## What to ask once the tool is available
+The personal backend exposes indexed search and synthetic read only. It does not return arbitrary real X post bodies. If you can run the CLI or stdio MCP locally, that alone does not establish that ordinary ChatGPT can use them.
 
-- “Read this public X post and explain what the author claims: <X post URL>.”
-- “Find public X posts about running AI models on Windows. Link the relevant posts.”
-- “Read the relevant X posts and tell me which parts are the authors’ claims and which parts are your own assessment.”
+### GitHub and Plugin Creator
+
+Repository URL: `https://github.com/bzzzzh/citespool`. Pasting the URL or a prompt into an ordinary chat does not deploy, register, or install a plugin. The Sites route already creates a private plugin; no Creator step is needed. For an independently hosted, reachable, compatible MCP server, the [official personal setup](https://developers.openai.com/plugins/quickstart) provides **Add custom MCP server → Create as a plugin**. [Plugin Creator](https://developers.openai.com/plugins/build/plugins#package-with-plugin-creator) is optional after registration for packaging skills; it needs the registered MCP ID, not just the repo URL.
+
+> @plugin-creator Use https://github.com/bzzzzh/citespool as the project source reference. Package a personal X-only plugin using my already registered MCP connection `<plugin_asdk_app_ID>`. Keep search candidates separate from full or synthetic post text. If I have not supplied a registered MCP ID, stop and tell me that registration is required. Do not use normal web search in place of the plugin, install anything on my behalf, or publish it.
+
+Maintainers can run `npm test` and `npm run build:sites` (Node 22+). The resulting `dist/` is a Sites Worker artifact, not a public plugin ZIP or an anonymously accessible remote MCP. Keep access private and use the official Sites workflow to publish it for your account.
+
+## What search results mean
 
 Search uses a web index restricted to public X post results. It is not X-native, real-time, or exhaustive. A candidate link or preview is not the full post. If the tool cannot retrieve the body, it should say so rather than infer it from the snippet.
 

@@ -4,15 +4,22 @@
 
 CiteSpool 是一个独立工具，目标是在 ChatGPT 对话中读取和搜索公开 X 帖子。结果保留原帖链接，并区分全文、预览和搜索结果。它不是通用网页阅读器。
 
-## 现在能在 ChatGPT 里用吗？
+## 在网页 ChatGPT 测试私人插件
 
-仓库有读帖和搜帖代码，以及 CLI 和 MCP 入口。普通 ChatGPT 的公开安装还未验收。现在只贴 GitHub 链接、提到「CiteSpool」，或粘贴 README 提示词，不会安装或部署工具。GitHub 仓库公开，不等于工具已经装好。
+1. 打开 [ChatGPT Plugins](https://chatgpt.com/plugins) → **Personal（个人）→ Created by you（由你创建）**，找到私有的 **CiteSpool Personal**。若显示 **Install（安装）** 或 **Connect（连接）**，点击即可。没看到条目先停下来：GitHub 仓库地址不是插件入口，必须先有本项目的私有部署。
+2. 打开一个普通新对话。如果看到 **Chat** 和 **Work** 两个选项，选 **Work**。然后从 **+** 或 **@** 选 **CiteSpool Personal**，复制：「请实际调用 CiteSpool Personal 的 `citespool_health`，给我工具返回的版本和回执编号。不要用网页搜索或编造回执。」
+3. 再发：「请调用 `read_x_test_fixture`，链接是 `https://x.com/fixture/status/2130000000000000001`。样本说的是什么？附上工具回执，并标注它是合成样本。」预期内容是 **citing evidence（引用证据）**。通过只说明插件确实被调用，不代表读到了 X 的真实帖子。
+4. 测真实索引：「请用 `search_x_posts` 搜 ‘OpenAI Codex Windows’，最多给 3 条公开 X 候选帖链接，附上回执。没有结果或报错就照实说，不要用网页搜索替代。」
 
-## 工具可用后，可以这样问
+这一版的私人插件能搜索真实 X 候选链接，并提供合成样本读取。它暂时不返回任意真实 X 原帖正文。先用网页端测，不保证手机端可用。
 
-- 「读这条公开 X 帖子，告诉我作者在说什么：〈X 原帖链接〉。」
-- 「找找关于在 Windows 上运行 AI 模型的公开 X 帖子，附上相关原帖链接。」
-- 「读一下找到的相关 X 帖，区分作者的说法和你自己的判断。」
+### GitHub 链接和 Plugin Creator 提示词
+
+项目链接：`https://github.com/bzzzzh/citespool`。仅粘贴这个链接或提示词，不会自动部署、注册或安装。上面的 Sites 私有部署本身会生成插件，不需要 Creator。只有在你另有可连接的远程 MCP、已按[官方个人插件步骤](https://developers.openai.com/plugins/quickstart)完成注册、拿到 `plugin_asdk_app_...` ID 后，才用下面的提示词做可选的[打包步骤](https://developers.openai.com/plugins/build/plugins#package-with-plugin-creator)。
+
+> @plugin-creator 以 https://github.com/bzzzzh/citespool 为项目参考，使用我已经注册的 MCP 连接 `<用我的 plugin_asdk_app_ID 替换这里>`，打包一个只做 X 的私人插件。把候选链接、正文和合成样本明确分开。若没有注册 ID，就停下来告诉我卡在注册；不要用网页搜索替代插件，不要替我安装或公开发布。
+
+## 怎么看搜索结果
 
 关键词搜索使用网页索引，只返回公开 X 帖的候选链接；不是 X 站内实时搜索，结果可能不全。候选链接或预览不等于正文。拿不到正文时，应明确说明，不能把搜索摘要当成原文。
 

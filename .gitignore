@@ -9,3 +9,5 @@ node_modules/
 *.grant.json
 *.receipt.json
 *.private.png
+
+/dist/

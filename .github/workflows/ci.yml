@@ -16,4 +16,6 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - run: npm run build:sites
+      - run: node --check dist/server/index.js
       - run: npm pack --dry-run
