@@ -16,7 +16,9 @@
   },
   "files": [
     "bin/",
-    "src/",
+    "src/core.js",
+    "src/mcp.js",
+    "src/provider.js",
     "README.md",
     "LICENSE",
     "SECURITY.md",
