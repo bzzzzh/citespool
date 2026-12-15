@@ -54,12 +54,14 @@ async function boundedText(response) {
 // A provider outage is different from a protected status or an egress-policy rejection.
 const policyDenied = /egress|outbound|(?:blocked|denied|disallowed|prohibited|restricted) by|(?:network|security|destination|access|firewall) (?:policy|restriction)|not allowed|robots[_ .-]?denied|blocked[_ .-]?by[_ .-]?policy/i;
 const notPublic = /protected|private[ _-](?:account|tweet|post)|(?:deleted|withheld|suspended|tombstone)|login required|not authorized to (?:see|view)|not publicly available/i;
+function terminalResponse(status) {
+  if (status === 429) throw problem('RATE_LIMITED');
+  if (status === 401 || status === 403 || status === 451) throw problem('SOURCE_DENIED');
+}
 function checkStatus(status, detail) {
   if (policyDenied.test(detail)) throw problem('ACCESS_RESTRICTED');
   if (notPublic.test(detail)) throw problem('UNAVAILABLE');
-  if (status === 429) throw problem('RATE_LIMITED');
-  if (status === 403 || status === 451) throw problem('SOURCE_DENIED');
-  if (status === 401) throw problem('SOURCE_DENIED', true);
+  terminalResponse(status);
   if (status === 404 || status === 410) throw problem('UNAVAILABLE');
   if (status !== 200) throw problem('SOURCE_ERROR',status >= 500 || status === 408);
 }
@@ -82,10 +84,6 @@ function diagnose(response, raw, data, diagnostics) {
     diagnostics.category = 'challenge';
     throw problem('ACCESS_RESTRICTED');
   }
-  if (response.status === 401 && /identify yourself with a user-agent header/i.test(evidence)) {
-    diagnostics.category = 'app_identity_required';
-    throw problem('SOURCE_DENIED');
-  }
   if (notPublic.test(evidence) || data?.protected || data?.user_protected || data?.deleted || data?.status?.author?.protected || data?.status?.protected || data?.status?.deleted) {
     diagnostics.category = 'not_public';
     throw problem('UNAVAILABLE');
@@ -101,6 +99,9 @@ function diagnose(response, raw, data, diagnostics) {
     else if (!data) diagnostics.category = 'invalid_response';
     if (diagnostics.category === 'auth_challenge' || diagnostics.category === 'auth_required') throw problem('SOURCE_DENIED');
   }
+  // An explicit upstream refusal in a provider envelope outranks a retryable
+  // HTTP or transport error. A body status cannot authorize a fallback.
+  terminalResponse(diagnostics.api_status);
   checkStatus(response.status, '');
   if (!data || typeof data !== 'object') throw problem('SOURCE_ERROR',true);
   checkStatus(Number(data.code ?? 200),detail);
@@ -121,6 +122,12 @@ async function fetchData(request, endpoint, ms, diagnostics) {
     });
     diagnostics.http_status = response.status;
     if (response.redirected || (response.status >= 300 && response.status < 400)) throw problem('SOURCE_REDIRECT');
+    if (response.headers.has('x-mitmproxy-blocked-reason') || response.headers.get('cf-mitigated') === 'challenge') {
+      throw problem('ACCESS_RESTRICTED');
+    }
+    // Do not inspect a definitive refusal body: even a failed body stream
+    // must not downgrade this status to a fallback-eligible network error.
+    terminalResponse(response.status);
     const raw = await boundedText(response);
     let data;
     try { data = JSON.parse(raw); } catch { /* diagnose non-JSON failures without logging the body */ }
@@ -178,16 +185,6 @@ function fromFx(data,id) {
   });
 }
 
-function fromVx(data,id) {
-  if (!data.tweetID) throw problem('SOURCE_ERROR',true);
-  return postRecord(id,'vxTwitter public API',{
-    postId:data.tweetID, handle:data.user_screen_name, name:data.user_name,
-    createdAt:data.date, text:data.text,
-    // Long X Notes can be shortened even when the API returns article:null.
-    coverage:data.article || data.truncated || endsEarly.test(data.text) ? 'excerpt' : 'unknown'
-  });
-}
-
 function decodeEntity(match, code) {
   const entities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',hellip:'…',mdash:'—',ndash:'–'};
   if (Object.hasOwn(entities,code)) return entities[code];
@@ -223,7 +220,6 @@ export async function readPost(input, request = nativeFetch, absoluteDeadline = 
   const canonical = 'https://x.com/' + handle + '/status/' + id;
   const sources = [
     ['fx','https://api.fxtwitter.com/2/status/' + id,fromFx],
-    ['vx','https://api.vxtwitter.com/' + handle + '/status/' + id,fromVx],
     ['oembed','https://publish.x.com/oembed?url=' + encodeURIComponent(canonical) + '&omit_script=true&dnt=true',fromEmbed]
   ];
   const attempts = [];

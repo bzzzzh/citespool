@@ -58,6 +58,39 @@ test('429 stops before fallback and new batch reads',async()=>{
  assert.equal(out.results[0].error.code,'rate_limited');assert.equal(out.results[1].error.code,'batch_stopped');
  assert.deepEqual(calls,[fx(A)]);
 });
+test('HTTP and embedded 401 stop before fallback and later batch reads',async()=>{
+ for(const denial of [()=>new Response(null,{status:401}),()=>json({code:401}),()=>json({code:"401"},502)]){
+  const calls=[];
+  const c=makeClient({online:true,fetch:async input=>{calls.push(String(input));return denial();}});
+  const out=await c.batch([url(A),url(B)]);
+  assert.equal(out.results[0].error.code,'source_denied');
+  assert.equal(out.results[1].error.code,'batch_stopped');
+  assert.deepEqual(calls,[fx(A)]);
+ }
+});
+test('embedded restrictions outrank retryable HTTP failures',async()=>{
+ for(const [code,expected] of [[403,'source_denied'],[451,'source_denied'],[429,'rate_limited']]){
+  const calls=[];
+  const c=makeClient({online:true,fetch:async input=>{calls.push(String(input));return json({code},502);}});
+  const out=await c.read(url(A));
+  assert.equal(out.error.code,expected);
+  assert.deepEqual(calls,[fx(A)]);
+ }
+});
+test('a soft upstream error falls back only to an oEmbed preview',async()=>{
+ const calls=[];
+ const c=makeClient({online:true,fetch:async input=>{
+  const endpoint=String(input);
+  calls.push(endpoint);
+  if(endpoint===fx(A)) return json({},502);
+  return json({url:url(A),author_url:'https://x.com/fixture',html:'<blockquote><p>preview only</p><a href="'+url(A)+'">date</a></blockquote>'});
+ }});
+ const out=await c.read(url(A)+'?s=46');
+ assert.deepEqual(calls,[fx(A),'https://publish.x.com/oembed?url='+encodeURIComponent(url(A))+'&omit_script=true&dnt=true']);
+ assert.equal(out.completeness,'partial');
+ assert.equal(out.identity,'matched');
+ assert.equal(out.fact_check,'not_checked');
+});
 test('same IDs deduplicate and retain original order',async()=>{
  const calls=[];const c=makeClient({online:true,fetch:async input=>{const e=String(input);calls.push(e);return payload(e.split('/').at(-1));}});
  const out=await c.batch([url(B),url(A),url(B,'twitter.com')+'?s=46']);
