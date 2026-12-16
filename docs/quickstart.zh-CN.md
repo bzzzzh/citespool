@@ -9,12 +9,14 @@
 ```text
 先确认当前对话能用官方 Sites 工具创建并私有部署站点。如果不能，先停下，告诉我去具备这些工具的网页版 ChatGPT Work 对话粘贴同一段，不要假装已经安装。
 
-如果能，请从下方 GitHub 仓库的 main 分支，按 README 的配置细节，一次完成 CiteSpool Personal 的创建或复用、私有部署和功能验证。新建时，使用 .openai/site-metadata.json 里的名称和简介，仅允许我本人访问。完成后只告诉我怎么开始用；只有系统要求手动连接时，再告诉我点哪里。
+如果能，请从下方 GitHub 仓库的 main 分支，按 README 的配置细节，一次完成 CiteSpool Personal 的创建或复用、私有部署和功能验证。新建时，使用 .openai/site-metadata.json 里的名称和简介，仅允许我本人访问。部署后，确认 CiteSpool Personal 是否已连接到 ChatGPT。如果还需要我连接，优先在这个对话里显示这个私人实例的原生 Install 或 Connect 卡片。如果无法显示卡片，就告诉我具体菜单路径。没确认连接前，不要说已经可以用了。
 
 项目仓库：https://github.com/bzzzzh/citespool
 ```
 
-**配置好后，打开普通 ChatGPT 对话就能用。** 直接贴公开 X 原帖链接，或问「帮我找几条关于 Artemis II 的公开 X 帖」。不用每次手动 @；没自动选中时，用 **+** 选择 **CiteSpool Personal**。
+**首次使用：** 在 **CiteSpool Personal** 卡片上点 **Connect（连接）**。如果先看到 **Install（安装）**，先点安装，再按提示点连接。已经连接就跳过。没看到卡片？打开 [ChatGPT 插件](https://chatgpt.com/plugins) → **Personal（个人）→ Created by you（由你创建）**，选择 **CiteSpool Personal**。
+
+**连好就能试：** 打开普通 ChatGPT 聊天，贴一条公开 X 链接，问「这条说了什么？」也可以直接说「帮我找几条关于 Artemis II 的公开 X 帖」。不用手动输入 `@`。如果 ChatGPT 没有自动调用，从 **+** 里选 **CiteSpool Personal**。
 
 <details>
 <summary>配置细节（给 ChatGPT Work 看）</summary>
