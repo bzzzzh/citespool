@@ -7,8 +7,9 @@
 **复制下面整段，粘贴到网页版 ChatGPT Work（需要有 Sites 工具）：**
 
 ```text
-https://github.com/bzzzzh/citespool
 帮我从这个仓库的 main 分支配置 CiteSpool Personal。用官方 Sites 工具创建或复用仅我本人可用的私人实例。新建站点时，用 .openai/site-metadata.json 里的名称和简介。按这份指南的「配置细节」操作并验收；只有需要我手动连接时，再告诉我点哪里。如果某一步做不了，告诉我卡在哪一步并停下。
+
+项目仓库：https://github.com/bzzzzh/citespool
 ```
 
 **配置好后，打开普通 ChatGPT 对话就能用。** 直接贴公开 X 原帖链接，或问「帮我找几条关于 Artemis II 的公开 X 帖」。不用每次手动 @；没自动选中时，用 **+** 选择 **CiteSpool Personal**。

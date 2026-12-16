@@ -7,8 +7,9 @@ Read public X posts or find posts on a topic without leaving ChatGPT.
 **Copy this whole block into ChatGPT Work on the web (a chat with Sites tools):**
 
 ```text
-https://github.com/bzzzzh/citespool
 Set up CiteSpool Personal for me from this repo’s main branch. Use the official Sites tools to create or reuse a private, owner-only instance. For a new Site, use the name and description in .openai/site-metadata.json. Follow this README’s Setup details, verify it works, and tell me what to click only if I need to connect it. If anything blocks setup, tell me what and stop.
+
+Repository: https://github.com/bzzzzh/citespool
 ```
 
 **Then use it in a regular ChatGPT chat.** Paste a public X post link or ask “Find public X posts about Artemis II.” No need to @mention it each time. If it isn’t selected, choose **CiteSpool Personal** with **+**.
