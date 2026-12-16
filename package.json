@@ -13,7 +13,9 @@
   "scripts": {
     "test": "node --test",
     "mcp": "node src/mcp.js",
-    "build:sites": "node scripts/build-sites.mjs"
+    "build:sites": "node scripts/build-sites.mjs",
+    "package:sites": "node scripts/sites-release.mjs package",
+    "verify:sites": "node scripts/sites-release.mjs verify"
   },
   "files": [
     "bin/",
