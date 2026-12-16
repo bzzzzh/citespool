@@ -9,12 +9,14 @@ Read public X posts or find posts on a topic without leaving ChatGPT.
 ```text
 First, check that this ChatGPT Work conversation can create and privately deploy a Site with official Sites tools. If not, stop and tell me to paste this same prompt into a ChatGPT Work conversation on the web with those tools. Do not claim setup is complete.
 
-If the tools are available, use the main branch of the repository below and follow the README Setup details to create or reuse CiteSpool Personal, deploy it privately and verify it in one pass. When creating a new Site, use the name and description in .openai/site-metadata.json and allow access only to me. Then tell me how to start using it. Tell me what to click only if ChatGPT requires a manual connection.
+If the tools are available, use the main branch of the repository below and follow the README Setup details to create or reuse CiteSpool Personal, deploy it privately and verify it in one pass. When creating a new Site, use the name and description in .openai/site-metadata.json and allow access only to me. After deployment, check whether CiteSpool Personal is connected to ChatGPT. If I still need to connect it, show the native Install or Connect card for this private instance in this chat, if available. Otherwise, give me the exact menu path. Don’t report it as ready to use until the connection is confirmed.
 
 Repository: https://github.com/bzzzzh/citespool
 ```
 
-**Then use it in a regular ChatGPT chat.** Paste a public X post link or ask “Find public X posts about Artemis II.” No need to @mention it each time. If it isn’t selected, choose **CiteSpool Personal** with **+**.
+**First time only:** On the **CiteSpool Personal** card, tap **Connect**. If you see **Install** first, tap it, then tap **Connect** if prompted. Already connected? Skip this step. No card? Open [ChatGPT Plugins](https://chatgpt.com/plugins) → **Personal → Created by you** and select **CiteSpool Personal**.
+
+**Try it in a regular ChatGPT chat.** Paste a public X post link and ask “What does this post say?” Or ask “Find public X posts about Artemis II.” You don’t have to type `@`. If ChatGPT doesn’t use CiteSpool automatically, choose **CiteSpool Personal** from **+**.
 
 <details>
 <summary>Setup details (for ChatGPT Work)</summary>
