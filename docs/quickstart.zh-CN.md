@@ -7,7 +7,9 @@
 **复制下面整段，粘贴到网页版 ChatGPT Work（需要有 Sites 工具）：**
 
 ```text
-帮我从这个仓库的 main 分支配置 CiteSpool Personal。用官方 Sites 工具创建或复用仅我本人可用的私人实例。新建站点时，用 .openai/site-metadata.json 里的名称和简介。按这份指南的「配置细节」操作并验收；只有需要我手动连接时，再告诉我点哪里。如果某一步做不了，告诉我卡在哪一步并停下。
+先确认当前对话能用官方 Sites 工具创建并私有部署站点。如果不能，先停下，告诉我去具备这些工具的网页版 ChatGPT Work 对话粘贴同一段，不要假装已经安装。
+
+如果能，请从下方 GitHub 仓库的 main 分支，按 README 的配置细节，一次完成 CiteSpool Personal 的创建或复用、私有部署和功能验证。新建时，使用 .openai/site-metadata.json 里的名称和简介，仅允许我本人访问。完成后只告诉我怎么开始用；只有系统要求手动连接时，再告诉我点哪里。
 
 项目仓库：https://github.com/bzzzzh/citespool
 ```

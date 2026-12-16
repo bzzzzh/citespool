@@ -7,7 +7,9 @@ Read public X posts or find posts on a topic without leaving ChatGPT.
 **Copy this whole block into ChatGPT Work on the web (a chat with Sites tools):**
 
 ```text
-Set up CiteSpool Personal for me from this repo’s main branch. Use the official Sites tools to create or reuse a private, owner-only instance. For a new Site, use the name and description in .openai/site-metadata.json. Follow this README’s Setup details, verify it works, and tell me what to click only if I need to connect it. If anything blocks setup, tell me what and stop.
+First, check that this ChatGPT Work conversation can create and privately deploy a Site with official Sites tools. If not, stop and tell me to paste this same prompt into a ChatGPT Work conversation on the web with those tools. Do not claim setup is complete.
+
+If the tools are available, use the main branch of the repository below and follow the README Setup details to create or reuse CiteSpool Personal, deploy it privately and verify it in one pass. When creating a new Site, use the name and description in .openai/site-metadata.json and allow access only to me. Then tell me how to start using it. Tell me what to click only if ChatGPT requires a manual connection.
 
 Repository: https://github.com/bzzzzh/citespool
 ```
